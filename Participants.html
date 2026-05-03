@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participants - World Mission Cultural Day</title>
+<link rel="stylesheet" href="style.css">
+<style>
+header{padding:50px 20px 30px;background:url("culture.jpg") center/cover no-repeat}
+.overlay{background:rgba(0,0,0,.6);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.container{max-width:1000px;margin:auto;padding:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.item{padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:10px;background:#fff}
+.btn{padding:8px 12px;border:none;border-radius:8px;cursor:pointer}
+.danger{background:#dc2626;color:#fff}
+.edit{background:#f59e0b;color:#fff}
+.topnav{position:absolute;top:10px;left:10px}
+.topnav a{color:#fff;text-decoration:none;background:rgba(0,0,0,.5);padding:8px 10px;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="overlay">
+    <div class="topnav"><a href="index.html">← Back to Registration</a></div>
+    <h1>Participants</h1>
+    <p>World Mission Cultural Day</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tools">
+    <input id="search" placeholder="Search by name...">
+    <select id="filter">
+      <option value="All">All Types</option>
+      <option>Performer</option>
+      <option>Volunteer</option>
+      <option>Attendee</option>
+    </select>
+  </div>
+
+  <div id="count" style="margin-bottom:8px;color:#475569"></div>
+  <div id="list"></div>
+</div>
+
+<script>
+const list = document.getElementById('list');
+const search = document.getElementById('search');
+const filter = document.getElementById('filter');
+
+function getData(){return JSON.parse(localStorage.getItem('data'))||[]}
+function saveData(d){localStorage.setItem('data',JSON.stringify(d))}
+
+function render(){
+  const data = getData();
+  const q = (search.value||'').toLowerCase();
+  const f = filter.value;
+  list.innerHTML='';
+  let shown = 0;
+
+  data.forEach((u,i)=>{
+    if(q && !u.name.toLowerCase().includes(q)) return;
+    if(f!=='All' && u.type!==f) return;
+    shown++;
+    const div = document.createElement('div');
+    div.className='item';
+    div.innerHTML = `
+      <strong>${u.name}</strong><br>
+      <span>${u.type} • ${u.country}</span><br>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn edit" onclick="editItem(${i})">Edit</button>
+        <button class="btn danger" onclick="deleteItem(${i})">Delete</button>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById('count').textContent = `Showing ${shown} of ${data.length}`;
+  if(shown===0) list.innerHTML = '<p style="color:#64748b">No participants found.</p>';
+}
+
+window.deleteItem = function(i){
+  const d = getData();
+  d.splice(i,1);
+  saveData(d);
+  render();
+}
+
+window.editItem = function(i){
+  // store index to edit and redirect back
+  localStorage.setItem('editIndex', i);
+  window.location.href = 'index.html';
+}
+
+search.addEventListener('input', render);
+filter.addEventListener('change', render);
+
+render();
+</script>
+</body>
+</html>

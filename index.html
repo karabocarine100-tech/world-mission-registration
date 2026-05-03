@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Mission Cultural Day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+    <div class="overlay">
+        <h1>World Mission Cultural Day</h1>
+        <p>Celebrate diversity, culture, and unity</p>
+    </div>
+</div>
+
+<div class="form-container">
+    <form id="form">
+
+        <h2>Event Registration</h2>
+        <p class="subtitle">Fill in your details to secure your spot</p>
+
+        <label class="field-label">Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Karabo Carine">
+
+        <label class="field-label">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. karabo@email.com">
+
+        <label class="field-label">Phone Number</label>
+        <input type="text" id="phone" placeholder="e.g. 0792345678">
+
+        <label class="field-label">Gender</label>
+        <div class="gender-group">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+
+        <label class="field-label">Country / Culture</label>
+        <input type="text" id="country" placeholder="e.g. Rwanda">
+
+        <label class="field-label">Participation Type</label>
+        <select id="type">
+            <option value="">Select type...</option>
+            <option>Performer</option>
+            <option>Volunteer</option>
+            <option>Attendee</option>
+        </select>
+
+        <label class="field-label">Special Requests</label>
+        <textarea id="requests" placeholder="Any dietary needs, accessibility requirements, etc."></textarea>
+
+        <hr class="divider">
+
+        <label class="terms">
+            <input type="checkbox" id="terms"> I accept the Terms &amp; Conditions
+        </label>
+
+        <button type="submit">Register Now</button>
+
+        <a href="Participants.html" class="view-btn">View All Participants →</a>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
